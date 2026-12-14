@@ -8,4 +8,4 @@ cd "$(dirname "$0")/.."
 uv="${1:-uv}"
 common=(--quiet --python-version 3.11 --python-platform x86_64-manylinux_2_28 --generate-hashes --no-header --no-annotate)
 "$uv" pip compile "${common[@]}" --torch-backend cpu locks/cpu.in -o locks/cpu.txt
-"$uv" pip compile "${common[@]}" --torch-backend cu130 --excludes locks/cu130-excludes.txt locks/cu130.in -o locks/cu130.txt
+"$uv" pip compile "${common[@]}" --torch-backend cu130 --excludes locks/cu130.excludes locks/cu130.in -o locks/cu130.txt
