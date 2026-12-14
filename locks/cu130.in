@@ -1,0 +1,2 @@
+-r cpu.in
+onnxruntime-gpu[cuda,cudnn]

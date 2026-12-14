@@ -1,0 +1,2 @@
+# piper-tts 2.0 drops the piper import alias that start-piper-*.sh use.
+piper-tts[http]>=1.5,<2
