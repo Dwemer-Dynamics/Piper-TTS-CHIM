@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "id": "pipertts",
+  "name": "Piper-TTS",
+  "python": "3.11",
+  "venv": "/home/dwemer/python-piper",
+  "variants": {
+    "cu130": {"lock": "locks/cu130.txt", "no_deps": true},
+    "cpu": {"lock": "locks/cpu.txt"}
+  },
+  "modes": {
+    "gpu": {"start": "start-piper-gpu.sh", "variants": ["cu130"]},
+    "cpu": {"start": "start-piper-cpu.sh", "variants": ["cpu"]}
+  },
+  "default_mode": {"gpu": "cpu", "cpu": "cpu"},
+  "smoke": ["scripts/ddistro_smoke.py"],
+  "port": 5000,
+  "health": "/voices",
+  "data": ["voices"]
+}
