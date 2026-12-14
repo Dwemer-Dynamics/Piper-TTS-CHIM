@@ -7,8 +7,11 @@ This will install Piper-TTS. This is an efficient TTS service that can run on CP
 
 EOF
 
-if [ ! -f /home/dwemer/python-piper/lib/python3.11/site-packages/piper/const.py ]; then
-        exit "PIPERTTS not installed"
+# Ask the venv itself: its Python version depends on the distro, and piper-tts 1.9 moved its
+# files from piper/ into piper_tts/, keeping piper only as an import alias.
+if ! /home/dwemer/python-piper/bin/python -c 'import piper.http_server' >/dev/null 2>&1; then
+        echo "PIPERTTS is not installed."
+        exit 1
 fi
 
 mapfile -t files < <(find /home/dwemer/piper/  -name "start-piper*.sh")

@@ -13,7 +13,8 @@ python3 -m venv /home/dwemer/python-piper/
 source /home/dwemer/python-piper/bin/activate
 
 python -m pip install --no-cache-dir --upgrade pip setuptools wheel
-python -m pip install --no-cache-dir 'piper-tts[http]'
+# piper-tts 2.0 drops the piper import alias that start-piper-*.sh use.
+python -m pip install --no-cache-dir 'piper-tts[http]>=1.5,<2'
 
 bash ./conf.sh
 
