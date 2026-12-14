@@ -22,7 +22,9 @@ jobs:
           for lock in locks/*.txt; do
             name="$(basename "$lock" .txt)"
             uv venv --quiet --python 3.11 "/tmp/check-$name"
-            uv pip install --dry-run --quiet --python "/tmp/check-$name/bin/python" --require-hashes --torch-backend "$name" -r "$lock"
+            # A variant marked no_deps holds its full dependency set; ddistro_component installs it with --no-deps.
+            no_deps="$(python3 -c 'import json, sys; v = json.load(open("ddistro-component.json"))["variants"].get(sys.argv[1], {}); print("--no-deps" if v.get("no_deps") else "")' "$name")"
+            uv pip install --dry-run --quiet --python "/tmp/check-$name/bin/python" --require-hashes --torch-backend "$name" $no_deps -r "$lock"
           done
       - name: Install the CPU lock and run the smoke test
         env:
